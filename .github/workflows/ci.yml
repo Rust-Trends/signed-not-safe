@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --locked
+      - name: Offline demo
+        run: cargo run --locked
+      - name: The naive build must fail with E0277
+        run: |
+          if cargo build --locked --features naive 2> naive.log; then
+            echo "naive build compiled, but it must not"; exit 1
+          fi
+          grep -q "E0277" naive.log && grep -q "doesn't implement \`std::fmt::Display\`" naive.log
+          cat naive.log

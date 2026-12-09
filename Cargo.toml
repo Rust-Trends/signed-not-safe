@@ -1,0 +1,20 @@
+[package]
+name = "signed-not-safe"
+version = "0.1.0"
+edition = "2021"
+description = "Companion code for the Rust Trends post 'Signed Is Not Safe: What Your Agent Reads From a Webhook'"
+license = "MIT"
+publish = false
+default-run = "signed-not-safe"
+
+[features]
+# Turns on the line that tries to format untrusted text into a prompt. The build must fail.
+naive = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+svix = "=2.11.2"
+http = "1"
+tiny_http = "0.12"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
