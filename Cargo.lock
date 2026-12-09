@@ -844,6 +844,7 @@ name = "signed-not-safe"
 version = "0.1.0"
 dependencies = [
  "http",
+ "js_option",
  "serde",
  "serde_json",
  "svix",

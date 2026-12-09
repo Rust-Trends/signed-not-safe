@@ -81,8 +81,9 @@ export SVIX_AUTH_TOKEN=...   # your API key
 cargo run --bin send -- setup https://play.svix.com/in/c_.../
 ```
 
-This creates (or reuses) an application with uid `signed-not-safe` and an endpoint with uid `receiver`,
-then prints the endpoint's signing secret.
+This creates (or reuses) an application with uid `signed-not-safe`, registers the event type `issues.opened`,
+and creates (or updates) an endpoint with uid `receiver` that listens to that event type.
+It then prints the endpoint's signing secret.
 
 **Terminal 3**, the receiver, with that secret:
 

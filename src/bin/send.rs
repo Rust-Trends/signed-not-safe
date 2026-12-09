@@ -39,18 +39,25 @@ async fn setup(svix: &Svix, url: &str) {
     app.uid = Some(APP_UID.into());
     let app = svix.application().get_or_create(app, None).await.unwrap_or_else(|e| die(&format!("application: {e:?}")));
 
-    // Registering the event type is optional; an error here (it already exists) is fine.
-    let _ = svix.event_type().create(EventTypeIn::new(EVENT_TYPE.into(), "A GitHub issue was opened".into()), None).await;
+    // Register the event type. Some environments require endpoints to filter on one.
+    match svix.event_type().create(EventTypeIn::new(EVENT_TYPE.into(), "A GitHub issue was opened".into()), None).await {
+        Ok(_) => {}
+        Err(svix::error::Error::Http(e)) if e.status == http::StatusCode::CONFLICT => {} // already exists
+        Err(e) => die(&format!("event type: {e:?}")),
+    }
+    let event_types = std::collections::BTreeSet::from([EVENT_TYPE.to_string()]);
 
     let endpoint = match svix.endpoint().get(app.id.clone(), ENDPOINT_UID.into()).await {
         Ok(_) => {
             let mut patch = EndpointPatch::new();
             patch.url = Some(url.into());
+            patch.event_types = js_option::JsOption::Some(event_types);
             svix.endpoint().patch(app.id.clone(), ENDPOINT_UID.into(), patch).await
         }
         Err(_) => {
             let mut ep = EndpointIn::new(url.into());
             ep.uid = Some(ENDPOINT_UID.into());
+            ep.event_types = Some(event_types);
             ep.description = Some("signed-not-safe receiver".into());
             svix.endpoint().create(app.id.clone(), ep, None).await
         }
