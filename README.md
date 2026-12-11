@@ -1,8 +1,7 @@
 # Signed is not safe
 
 Companion code for the Rust Trends post
-[Signed Is Not Safe: What Your Agent Reads From a Webhook](https://rust-trends.com/posts/TODO-slug/).
-<!-- TODO: replace the link above with the post URL once it is published. -->
+[Signed Is Not Safe: What Your Agent Reads From a Webhook](https://rust-trends.com/posts/signed-is-not-safe/).
 
 A webhook signature tells you who sent an event. It says nothing about who wrote the text inside it.
 This repo shows one way to keep that text away from an agent that can act:
