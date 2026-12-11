@@ -181,6 +181,9 @@ Svix's docs don't present transformations as a security feature. Using them to d
 Svix sponsors the Rust Trends newsletter. This repo uses the public [`svix`](https://crates.io/crates/svix) crate
 (pinned to 2.11.2) and the public Svix docs; it is not affiliated with or reviewed by Svix.
 
+The code was co-written with AI. It is tested in CI, and the Dispatch and Ingest setups were run against
+a real Svix account.
+
 ## License
 
 MIT
